@@ -47,7 +47,7 @@ a{color:var(--gold)}a:focus-visible,button:focus-visible{outline:3px solid var(-
       <h1>Grateful Hearts, Blessed Lives</h1>
       <p class="lead">This Christmas we're sending food packs to Filipino families through mission partners in the Philippines. Every gift goes toward rice, canned goods, and a Christmas Eve meal.</p>
       <blockquote class="verse">“Give thanks in all circumstances; for this is God’s will for you in Christ Jesus.”<cite>1 Thessalonians 5:18 (NIV)</cite></blockquote>
-      <div class="ctas"><a class="btn" href="#give">Give now</a><a class="btn alt" href="#missions">See the missions</a></div>
+      <div class="ctas"><a class="btn" href="#give">Give now</a></div>
     </div>
     <svg class="parol" viewBox="0 0 200 250" aria-hidden="true">
       <defs>
@@ -98,21 +98,6 @@ a{color:var(--gold)}a:focus-visible,button:focus-visible{outline:3px solid var(-
   </div>
 </section>
 
-<style>
-.missions{display:grid;gap:16px;margin-top:16px}
-.mission{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--card);border-radius:16px;padding:18px}
-.mission svg{width:56px;height:56px}
-.mission p{margin:0;color:var(--mute);font-size:15px}
-.mission .where{font-size:13px;color:var(--gold);font-weight:800}
-@media(max-width:600px){.mission{grid-template-columns:40px minmax(0,1fr)}.mission svg{width:40px;height:40px}.mission .btn{grid-column:1/-1}}
-</style>
-<section class="band" id="missions">
-  <div class="wrap">
-    <h2>Where your gift goes</h2>
-    <p style="color:var(--mute);max-width:40em">These are the mission partners receiving food funds this year. Visit their pages to learn more or give to them directly.</p>
-    <div class="missions" id="missionList"></div>
-  </div>
-</section>
 
 <style>
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px;margin-top:12px}
@@ -187,11 +172,6 @@ const CONFIG = {
     {amt:"$25", what:"A full Christmas Eve meal pack for one family"},
     {amt:"$100", what:"Packs for four families"},
     {amt:"$250", what:"Sponsors a whole barangay street"}
-  ],
-  missions: [
-    {name:"Mission partner one", where:"Cebu", about:"Feeds families in a coastal community each December.", url:"https://example.com"},
-    {name:"Mission partner two", where:"Pampanga", about:"Church-run food pantry serving farm workers' families.", url:"https://example.com"},
-    {name:"Mission partner three", where:"Mindanao", about:"Christmas meals for children at a rural mission school.", url:"https://example.com"}
   ]
 };
 /* ===================== */
@@ -209,7 +189,6 @@ requestAnimationFrame(()=>{$("barFill").style.width=Math.min(100,CONFIG.raised/C
 $("ways").innerHTML=CONFIG.ways.map((w,i)=>`<div class="way"><div class="h">${esc(w.name)}</div><div class="v">${esc(w.detail)}</div>${w.qr?`<img class="qr" src="${esc(w.qr)}" alt="${esc(w.name)} QR code" width="160" height="160">`:""}<div class="row">${w.url?`<a class="btn" href="${esc(w.url)}" target="_blank" rel="noopener">Give</a>`:""}${w.copy?`<button class="btn alt" data-copy="${i}">Copy</button>`:""}</div></div>`).join("");
 $("tiers").innerHTML=CONFIG.tiers.map(t=>`<div class="tier"><b>${esc(t.amt)}</b>${esc(t.what)}</div>`).join("");
 $("tierNote").textContent="Gift amounts are examples; set them to match your partners' real costs.";
-$("missionList").innerHTML=CONFIG.missions.map(m=>`<div class="mission">${star}<div><div class="where">${esc(m.where)}</div><h3 style="margin:0">${esc(m.name)}</h3><p>${esc(m.about)}</p></div><a class="btn alt" href="${esc(m.url)}" target="_blank" rel="noopener">Visit</a></div>`).join("");
 $("contact").innerHTML=`${esc(CONFIG.contactName)} · <a href="mailto:${esc(CONFIG.contactEmail)}">${esc(CONFIG.contactEmail)}</a>`;
 
 let tt;
