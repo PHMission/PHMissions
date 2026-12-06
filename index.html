@@ -99,6 +99,20 @@ a{color:var(--gold)}a:focus-visible,button:focus-visible{outline:3px solid var(-
 
 
 <style>
+.msgs .frame{margin-top:20px;border-radius:18px;overflow:hidden;background:var(--card);height:min(640px,80vh)}
+.msgs iframe{width:100%;height:100%;border:0;display:block}
+.msgs .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+</style>
+<section class="band msgs" id="messages" hidden>
+  <div class="wrap">
+    <h2>Leave a message</h2>
+    <p style="color:var(--mute);max-width:40em;margin:0">Share a prayer, a greeting or a word of encouragement for the families. Messages appear here once they're approved.</p>
+    <div class="frame" id="msgFrame" hidden></div>
+    <div class="row"><a class="btn" id="msgOpen" href="#" target="_blank" rel="noopener">Write a message</a></div>
+  </div>
+</section>
+
+<style>
 .share .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:center}
 .share img{width:220px;height:220px;border-radius:16px;background:#fff;padding:10px}
 .share .link{font-size:clamp(18px,3vw,24px);font-weight:800;color:var(--gold);overflow-wrap:anywhere;margin:4px 0 16px}
@@ -140,6 +154,8 @@ const CONFIG = {
   goal: 2000,
   raised: 0,
   updated: "Dec 6",
+  // Padlet message board: paste the board link in url, and the src from Padlet's embed code in embed
+  messages: {url:"", embed:""},
   contactName: "Chris Federico",
   contactEmail: "you@example.com",
   ways: [
@@ -164,6 +180,12 @@ requestAnimationFrame(()=>{$("barFill").style.width=Math.min(100,CONFIG.raised/C
 $("ways").innerHTML=CONFIG.ways.map((w,i)=>`<div class="way"><div class="h">${esc(w.name)}</div><div class="v">${esc(w.detail)}</div>${w.qr?`<img class="qr" src="${esc(w.qr)}" alt="${esc(w.name)} QR code" width="160" height="160">`:""}<div class="row">${w.url?`<a class="btn" href="${esc(w.url)}" target="_blank" rel="noopener">Give</a>`:""}${w.copy?`<button class="btn alt" data-copy="${i}">Copy</button>`:""}</div></div>`).join("");
 $("contact").innerHTML=`${esc(CONFIG.contactName)} · <a href="mailto:${esc(CONFIG.contactEmail)}">${esc(CONFIG.contactEmail)}</a>`;
 
+if(CONFIG.messages.url||CONFIG.messages.embed){
+  $("messages").hidden=false;
+  const u=CONFIG.messages.url||CONFIG.messages.embed;
+  $("msgOpen").href=u;
+  if(CONFIG.messages.embed){const f=document.createElement("iframe");f.src=CONFIG.messages.embed;f.title="Messages for the mission";f.loading="lazy";f.allow="camera;microphone;geolocation";$("msgFrame").appendChild(f);$("msgFrame").hidden=false;$("msgOpen").textContent="Open all messages"}
+}
 let tt;
 const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2200)};
 $("copyLink").addEventListener("click",async()=>{const u="https://phmission.github.io/PHMissions/";try{await navigator.clipboard.writeText(u);toast("Link copied")}catch(_){toast(u)}});
