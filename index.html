@@ -87,6 +87,11 @@ a{color:var(--gold)}a:focus-visible,button:focus-visible{outline:3px solid var(-
 <section class="band give" id="give">
   <div class="wrap">
     <h2>Give a Christmas meal</h2>
+    <div class="goal" aria-live="polite">
+      <div class="nums"><span><span class="big" id="raised">$0</span> raised</span><span id="goalTxt">of $0 goal</span></div>
+      <div class="bar"><i id="barFill" style="width:0"></i></div>
+      <p class="note" id="updated"></p>
+    </div>
     <div class="ways" id="ways"></div>
   </div>
 </section>
@@ -132,6 +137,9 @@ footer p{margin:6px 0;color:var(--mute);font-size:15px}
 /* ===== EDIT THESE ===== */
 const CONFIG = {
   org: "PH Missions",
+  goal: 5000,
+  raised: 0,
+  updated: "Dec 6",
   contactName: "Chris Federico",
   contactEmail: "you@example.com",
   ways: [
@@ -148,6 +156,10 @@ const $=id=>document.getElementById(id);
 const usd=n=>"$"+Number(n).toLocaleString("en-US");
 const star='<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,6 61,38 95,39 68,59 78,92 50,73 22,92 32,59 5,39 39,38" fill="#f5b82e"/><circle cx="50" cy="52" r="10" fill="#d7263d"/></svg>';
 
+$("raised").textContent=usd(CONFIG.raised);
+$("goalTxt").textContent="of "+usd(CONFIG.goal)+" goal";
+$("updated").textContent="Updated "+CONFIG.updated;
+requestAnimationFrame(()=>{$("barFill").style.width=Math.min(100,CONFIG.raised/CONFIG.goal*100)+"%"});
 
 $("ways").innerHTML=CONFIG.ways.map((w,i)=>`<div class="way"><div class="h">${esc(w.name)}</div><div class="v">${esc(w.detail)}</div>${w.qr?`<img class="qr" src="${esc(w.qr)}" alt="${esc(w.name)} QR code" width="160" height="160">`:""}<div class="row">${w.url?`<a class="btn" href="${esc(w.url)}" target="_blank" rel="noopener">Give</a>`:""}${w.copy?`<button class="btn alt" data-copy="${i}">Copy</button>`:""}</div></div>`).join("");
 $("contact").innerHTML=`${esc(CONFIG.contactName)} · <a href="mailto:${esc(CONFIG.contactEmail)}">${esc(CONFIG.contactEmail)}</a>`;
