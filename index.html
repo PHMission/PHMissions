@@ -78,6 +78,7 @@ a{color:var(--gold)}a:focus-visible,button:focus-visible{outline:3px solid var(-
 .way .h{font-weight:800;font-size:19px}
 .way .v{font-size:15px;color:var(--mute);overflow-wrap:anywhere}
 .way .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.way .qr{width:160px;height:160px;border-radius:12px;background:#000;align-self:flex-start;margin:4px 0}
 .way .btn{min-height:44px;padding:0 16px;font-size:15px}
 .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:28px}
 .tier{border:2px solid rgba(245,184,46,.35);border-radius:14px;padding:16px}
@@ -157,7 +158,7 @@ const CONFIG = {
   contactName: "Chris Federico",
   contactEmail: "you@example.com",
   ways: [
-    {name:"Cash App", detail:"$McWello", url:"https://cash.app/$McWello", copy:"$McWello"},
+    {name:"Cash App", detail:"$McWello · Rossuelo Federico", url:"https://cash.app/$McWello", copy:"$McWello", qr:"img/cashapp-qr.png"},
     {name:"Venmo", detail:"@mcwello", url:"https://venmo.com/u/mcwello", copy:"@mcwello"},
     {name:"Zelle", detail:"give@example.com", copy:"give@example.com"},
     {name:"PayPal", detail:"paypal.me/yourname", url:"https://www.paypal.me/yourname", copy:"paypal.me/yourname"}
@@ -186,7 +187,7 @@ $("goalTxt").textContent="of "+usd(CONFIG.goal)+" goal";
 $("updated").textContent="Updated "+CONFIG.updated;
 requestAnimationFrame(()=>{$("barFill").style.width=Math.min(100,CONFIG.raised/CONFIG.goal*100)+"%"});
 
-$("ways").innerHTML=CONFIG.ways.map((w,i)=>`<div class="way"><div class="h">${esc(w.name)}</div><div class="v">${esc(w.detail)}</div><div class="row">${w.url?`<a class="btn" href="${esc(w.url)}" target="_blank" rel="noopener">Give</a>`:""}${w.copy?`<button class="btn alt" data-copy="${i}">Copy</button>`:""}</div></div>`).join("");
+$("ways").innerHTML=CONFIG.ways.map((w,i)=>`<div class="way"><div class="h">${esc(w.name)}</div><div class="v">${esc(w.detail)}</div>${w.qr?`<img class="qr" src="${esc(w.qr)}" alt="${esc(w.name)} QR code" width="160" height="160">`:""}<div class="row">${w.url?`<a class="btn" href="${esc(w.url)}" target="_blank" rel="noopener">Give</a>`:""}${w.copy?`<button class="btn alt" data-copy="${i}">Copy</button>`:""}</div></div>`).join("");
 $("tiers").innerHTML=CONFIG.tiers.map(t=>`<div class="tier"><b>${esc(t.amt)}</b>${esc(t.what)}</div>`).join("");
 $("tierNote").textContent="Gift amounts are examples; set them to match your partners' real costs.";
 $("missionList").innerHTML=CONFIG.missions.map(m=>`<div class="mission">${star}<div><div class="where">${esc(m.where)}</div><h3 style="margin:0">${esc(m.name)}</h3><p>${esc(m.about)}</p></div><a class="btn alt" href="${esc(m.url)}" target="_blank" rel="noopener">Visit</a></div>`).join("");
