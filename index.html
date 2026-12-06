@@ -183,7 +183,7 @@ if(CONFIG.messages.url||CONFIG.messages.embed){
   $("messages").hidden=false;
   const u=CONFIG.messages.url||CONFIG.messages.embed;
   $("msgOpen").href=u;
-  if(CONFIG.messages.embed){const f=document.createElement("iframe");f.src=CONFIG.messages.embed;f.title="Messages for the mission";f.loading="lazy";f.allow="camera;microphone;geolocation";$("msgFrame").appendChild(f);$("msgFrame").hidden=false;$("msgOpen").textContent="Open all messages"}
+  if(CONFIG.messages.embed){const f=document.createElement("iframe");f.src=CONFIG.messages.embed;f.title="Messages for the mission";f.loading="lazy";f.allow="camera;microphone;geolocation;display-capture;clipboard-write";$("msgFrame").appendChild(f);$("msgFrame").hidden=false;$("msgOpen").textContent="Open all messages"}
 }
 let tt;
 const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2200)};
