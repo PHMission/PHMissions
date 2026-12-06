@@ -68,6 +68,8 @@ a{color:var(--gold)}a:focus-visible,button:focus-visible{outline:3px solid var(-
 
 <style>
 .give{background:var(--bg2)}
+.impact{font-size:clamp(18px,2.4vw,22px);margin:0 0 8px;max-width:40em}
+.impact b{color:var(--gold)}
 .goal{background:var(--card);border-radius:18px;padding:22px;margin:8px 0 28px}
 .goal .nums{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-weight:800}
 .goal .big{font-family:"DM Serif Display",serif;font-size:clamp(32px,5vw,48px);color:var(--gold);white-space:nowrap}
@@ -87,6 +89,7 @@ a{color:var(--gold)}a:focus-visible,button:focus-visible{outline:3px solid var(-
 <section class="band give" id="give">
   <div class="wrap">
     <h2>Give today</h2>
+    <p class="impact">Every <b>$100</b> feeds <b>4 to 5 families</b>. Our $2,000 goal can feed 80 to 100 families this Christmas.</p>
     <div class="goal" aria-live="polite">
       <div class="nums"><span><span class="big" id="raised">$0</span> raised</span><span id="goalTxt">of $0 goal</span></div>
       <div class="bar"><i id="barFill" style="width:0"></i></div>
