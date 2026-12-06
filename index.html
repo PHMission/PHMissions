@@ -99,6 +99,23 @@ a{color:var(--gold)}a:focus-visible,button:focus-visible{outline:3px solid var(-
 
 
 <style>
+.past .video{position:relative;margin-top:20px;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:16/9;max-width:960px}
+.past .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin-top:20px}
+.gallery a{display:block;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:var(--card)}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.gallery a:hover img{transform:scale(1.04)}
+</style>
+<section class="band past" id="past" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2>Our 2021 Mission</h2>
+    <p style="color:var(--mute);max-width:40em;margin:0">A look back at the families we were able to help through your generosity.</p>
+    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/aUZAYdytdL0" title="2021 Mission video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <div class="gallery" id="gallery" hidden></div>
+  </div>
+</section>
+
+<style>
 .msgs .frame{margin-top:20px;border-radius:18px;overflow:hidden;background:var(--card);height:min(640px,80vh)}
 .msgs iframe{width:100%;height:100%;border:0;display:block}
 .msgs .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
@@ -156,6 +173,8 @@ const CONFIG = {
   goal: 2000,
   raised: 100,
   updated: "Dec 6",
+  // 2021 mission photos: file paths under img/2021/
+  photos: [],
   // Padlet message board: paste the board link in url, and the src from Padlet's embed code in embed
   messages: {url:"https://padlet.com/cfedtech316/messages-for-the-mission-s02654y8i9e3oih7mour", embed:"https://padlet.com/embed/s02654y8i9e3oih7mour"},
   ways: [
@@ -185,6 +204,7 @@ if(CONFIG.messages.url||CONFIG.messages.embed){
   $("msgOpen").href=u;
   if(CONFIG.messages.embed){const f=document.createElement("iframe");f.src=CONFIG.messages.embed;f.title="Messages for the mission";f.loading="lazy";f.allow="camera;microphone;geolocation;display-capture;clipboard-write";$("msgFrame").appendChild(f);$("msgFrame").hidden=false;$("msgOpen").textContent="Open all messages"}
 }
+if(CONFIG.photos.length){$("gallery").innerHTML=CONFIG.photos.map((p,i)=>`<a href="${esc(p)}" target="_blank" rel="noopener"><img src="${esc(p)}" alt="2021 mission photo ${i+1}" loading="lazy"></a>`).join("");$("gallery").hidden=false}
 let tt;
 const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2200)};
 $("copyLink").addEventListener("click",async()=>{const u="https://phmission.github.io/PHMissions/";try{await navigator.clipboard.writeText(u);toast("Link copied")}catch(_){toast(u)}});
