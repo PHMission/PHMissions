@@ -117,8 +117,10 @@ a{color:var(--gold)}a:focus-visible,button:focus-visible{outline:3px solid var(-
       <figure><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/jBRl3scY3zQ" title="2023 Mission video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption>Christmas Mission 2023</figcaption></figure>
       <figure><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/aUZAYdytdL0" title="2021 Mission video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption>Christmas Mission 2021</figcaption></figure>
     </div>
+    <h3 style="margin-top:32px">2023 photos</h3>
+    <div class="gallery" id="gallery2023" hidden></div>
     <h3 style="margin-top:32px">2021 photos</h3>
-    <div class="gallery" id="gallery" hidden></div>
+    <div class="gallery" id="gallery2021" hidden></div>
   </div>
 </section>
 
@@ -180,8 +182,9 @@ const CONFIG = {
   goal: 2000,
   raised: 100,
   updated: "Dec 6",
-  // 2021 mission photos: file paths under img/2021/
-  photos: ["img/2021/mission-2021-2.jpg", "img/2021/mission-2021-7.jpg", "img/2021/mission-2021-3.jpg", "img/2021/mission-2021-4.jpg", "img/2021/mission-2021-5.jpg", "img/2021/mission-2021-6.jpg", "img/2021/mission-2021-1.jpg", "img/2021/mission-2021-8.jpg"],
+  // mission photos by year
+  photos2023: ["img/2023/mission-2023-1.jpg", "img/2023/mission-2023-2.jpg", "img/2023/mission-2023-3.jpg", "img/2023/mission-2023-4.jpg", "img/2023/mission-2023-5.jpg", "img/2023/mission-2023-6.jpg", "img/2023/mission-2023-7.jpg", "img/2023/mission-2023-8.jpg", "img/2023/mission-2023-9.jpg", "img/2023/mission-2023-10.jpg"],
+  photos2021: ["img/2021/mission-2021-2.jpg", "img/2021/mission-2021-7.jpg", "img/2021/mission-2021-3.jpg", "img/2021/mission-2021-4.jpg", "img/2021/mission-2021-5.jpg", "img/2021/mission-2021-6.jpg", "img/2021/mission-2021-1.jpg", "img/2021/mission-2021-8.jpg"],
   // Padlet message board: paste the board link in url, and the src from Padlet's embed code in embed
   messages: {url:"https://padlet.com/cfedtech316/messages-for-the-mission-s02654y8i9e3oih7mour", embed:"https://padlet.com/embed/s02654y8i9e3oih7mour"},
   ways: [
@@ -211,7 +214,8 @@ if(CONFIG.messages.url||CONFIG.messages.embed){
   $("msgOpen").href=u;
   if(CONFIG.messages.embed){const f=document.createElement("iframe");f.src=CONFIG.messages.embed;f.title="Messages for the mission";f.loading="lazy";f.allow="camera;microphone;geolocation;display-capture;clipboard-write";$("msgFrame").appendChild(f);$("msgFrame").hidden=false;$("msgOpen").textContent="Open all messages"}
 }
-if(CONFIG.photos.length){$("gallery").innerHTML=CONFIG.photos.map((p,i)=>`<a href="${esc(p)}" target="_blank" rel="noopener"><img src="${esc(p)}" alt="2021 mission photo ${i+1}" loading="lazy"></a>`).join("");$("gallery").hidden=false}
+const gal=(id,list,yr)=>{if(!list.length)return;$(id).innerHTML=list.map((p,i)=>`<a href="${esc(p)}" target="_blank" rel="noopener"><img src="${esc(p)}" alt="${yr} mission photo ${i+1}" loading="lazy"></a>`).join("");$(id).hidden=false};
+gal("gallery2023",CONFIG.photos2023,2023);gal("gallery2021",CONFIG.photos2021,2021);
 let tt;
 const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2200)};
 $("copyLink").addEventListener("click",async()=>{const u="https://phmission.github.io/PHMissions/";try{await navigator.clipboard.writeText(u);toast("Link copied")}catch(_){toast(u)}});
