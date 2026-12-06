@@ -134,14 +134,16 @@ a{color:var(--gold)}a:focus-visible,button:focus-visible{outline:3px solid var(-
 <style>
 footer{text-align:center}
 footer p{margin:6px 0;color:var(--mute);font-size:15px}
+footer .pasko{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(36px,6vw,56px);line-height:1.1;color:var(--gold);margin:0 0 12px}
+footer .thanks{font-size:18px;color:var(--ink);margin:4px 0}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(80px);background:var(--gold);color:#1a1300;font-weight:800;padding:12px 20px;border-radius:99px;transition:transform .3s;z-index:9}
 .toast.on{transform:translateX(-50%) translateY(0)}
 </style>
 <footer class="band">
   <div class="wrap">
-    <h3>Questions?</h3>
-    <p id="contact"></p>
-    <p class="note">Maligayang Pasko! Thank you for sharing your table this Christmas.</p>
+    <p class="pasko">Maligayang Pasko!</p>
+    <p class="thanks">Thank you for sharing your table this Christmas.</p>
+    <p class="thanks">God bless you.</p>
   </div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
@@ -156,8 +158,6 @@ const CONFIG = {
   updated: "Dec 6",
   // Padlet message board: paste the board link in url, and the src from Padlet's embed code in embed
   messages: {url:"", embed:""},
-  contactName: "Chris Federico",
-  contactEmail: "you@example.com",
   ways: [
     {name:"Cash App", detail:"$McWello · Rossuelo Federico", url:"https://cash.app/$McWello", copy:"$McWello", qr:"img/cashapp-qr.png"},
     {name:"Venmo", detail:"@mcwello", url:"https://venmo.com/u/mcwello", copy:"@mcwello"},
@@ -178,7 +178,6 @@ $("updated").textContent="Updated "+CONFIG.updated;
 requestAnimationFrame(()=>{$("barFill").style.width=Math.min(100,CONFIG.raised/CONFIG.goal*100)+"%"});
 
 $("ways").innerHTML=CONFIG.ways.map((w,i)=>`<div class="way"><div class="h">${esc(w.name)}</div><div class="v">${esc(w.detail)}</div>${w.qr?`<img class="qr" src="${esc(w.qr)}" alt="${esc(w.name)} QR code" width="160" height="160">`:""}<div class="row">${w.url?`<a class="btn" href="${esc(w.url)}" target="_blank" rel="noopener">Give</a>`:""}${w.copy?`<button class="btn alt" data-copy="${i}">Copy</button>`:""}</div></div>`).join("");
-$("contact").innerHTML=`${esc(CONFIG.contactName)} · <a href="mailto:${esc(CONFIG.contactEmail)}">${esc(CONFIG.contactEmail)}</a>`;
 
 if(CONFIG.messages.url||CONFIG.messages.embed){
   $("messages").hidden=false;
