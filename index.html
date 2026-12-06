@@ -99,18 +99,25 @@ a{color:var(--gold)}a:focus-visible,button:focus-visible{outline:3px solid var(-
 
 
 <style>
-.past .video{position:relative;margin-top:20px;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:16/9;max-width:960px}
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;margin-top:20px}
+.videos figure{margin:0}
+.videos figcaption{margin-top:8px;font-weight:800;color:var(--gold)}
+.past .video{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:16/9}
 .past .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin-top:20px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin-top:12px}
 .gallery a{display:block;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:var(--card)}
 .gallery img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;transition:transform .3s}
 .gallery a:hover img{transform:scale(1.04)}
 </style>
 <section class="band past" id="past" style="background:var(--bg2)">
   <div class="wrap">
-    <h2>Our 2021 Mission</h2>
+    <h2>Our past missions</h2>
     <p style="color:var(--mute);max-width:40em;margin:0">A look back at the families we were able to help through your generosity.</p>
-    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/aUZAYdytdL0" title="2021 Mission video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <div class="videos">
+      <figure><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/jBRl3scY3zQ" title="2023 Mission video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption>Christmas Mission 2023</figcaption></figure>
+      <figure><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/aUZAYdytdL0" title="2021 Mission video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption>Christmas Mission 2021</figcaption></figure>
+    </div>
+    <h3 style="margin-top:32px">2021 photos</h3>
     <div class="gallery" id="gallery" hidden></div>
   </div>
 </section>
