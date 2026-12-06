@@ -133,6 +133,25 @@ a{color:var(--gold)}a:focus-visible,button:focus-visible{outline:3px solid var(-
 </section>
 
 <style>
+.share .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:center}
+.share img{width:220px;height:220px;border-radius:16px;background:#fff;padding:10px}
+.share .link{font-size:clamp(18px,3vw,24px);font-weight:800;color:var(--gold);overflow-wrap:anywhere;margin:4px 0 16px}
+.share .row{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:600px){.share .wrap{grid-template-columns:1fr;justify-items:center;text-align:center}.share .row{justify-content:center}}
+</style>
+<section class="band share" id="share">
+  <div class="wrap">
+    <img src="img/site-qr.png" alt="QR code for this page" width="220" height="220">
+    <div>
+      <h2>Share this mission</h2>
+      <p style="color:var(--mute);margin:0">Scan the code or send the link to friends, family and your church.</p>
+      <p class="link">phmission.github.io/PHMissions</p>
+      <div class="row"><button class="btn" id="copyLink">Copy link</button><a class="btn alt" href="img/site-qr.png" target="_blank" rel="noopener">Open QR code</a></div>
+    </div>
+  </div>
+</section>
+
+<style>
 footer{text-align:center}
 footer p{margin:6px 0;color:var(--mute);font-size:15px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(80px);background:var(--gold);color:#1a1300;font-weight:800;padding:12px 20px;border-radius:99px;transition:transform .3s;z-index:9}
@@ -194,6 +213,8 @@ $("missionList").innerHTML=CONFIG.missions.map(m=>`<div class="mission">${star}<
 $("contact").innerHTML=`${esc(CONFIG.contactName)} · <a href="mailto:${esc(CONFIG.contactEmail)}">${esc(CONFIG.contactEmail)}</a>`;
 
 let tt;
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2200)};
+$("copyLink").addEventListener("click",async()=>{const u="https://phmission.github.io/PHMissions/";try{await navigator.clipboard.writeText(u);toast("Link copied")}catch(_){toast(u)}});
 $("ways").addEventListener("click",async e=>{
   const b=e.target.closest("[data-copy]");if(!b)return;
   const v=CONFIG.ways[b.dataset.copy].copy;
