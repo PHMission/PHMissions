@@ -87,14 +87,7 @@ a{color:var(--gold)}a:focus-visible,button:focus-visible{outline:3px solid var(-
 <section class="band give" id="give">
   <div class="wrap">
     <h2>Give a Christmas meal</h2>
-    <div class="goal" aria-live="polite">
-      <div class="nums"><span><span class="big" id="raised">$0</span> raised</span><span id="goalTxt">of $0 goal</span></div>
-      <div class="bar"><i id="barFill" style="width:0"></i></div>
-      <p class="note" id="updated"></p>
-    </div>
     <div class="ways" id="ways"></div>
-    <div class="tiers" id="tiers"></div>
-    <p class="note" id="tierNote"></p>
   </div>
 </section>
 
@@ -139,9 +132,6 @@ footer p{margin:6px 0;color:var(--mute);font-size:15px}
 /* ===== EDIT THESE ===== */
 const CONFIG = {
   org: "PH Missions",
-  goal: 5000,
-  raised: 0,
-  updated: "Dec 5",
   contactName: "Chris Federico",
   contactEmail: "you@example.com",
   ways: [
@@ -149,12 +139,6 @@ const CONFIG = {
     {name:"Venmo", detail:"@mcwello", url:"https://venmo.com/u/mcwello", copy:"@mcwello"},
     {name:"Zelle", detail:"Christopher Federico · scan in your banking app", qr:"img/zelle-qr.png"},
     {name:"PayPal", detail:"Scan with your phone or tap Give", url:"https://www.paypal.com/qrcodes/p2pqrc/Y6DFFW42QBFZ6", qr:"img/paypal-qr.png"}
-  ],
-  tiers: [
-    {amt:"$10", what:"Rice and canned goods for one family"},
-    {amt:"$25", what:"A full Christmas Eve meal pack for one family"},
-    {amt:"$100", what:"Packs for four families"},
-    {amt:"$250", what:"Sponsors a whole barangay street"}
   ]
 };
 /* ===================== */
@@ -164,14 +148,8 @@ const $=id=>document.getElementById(id);
 const usd=n=>"$"+Number(n).toLocaleString("en-US");
 const star='<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,6 61,38 95,39 68,59 78,92 50,73 22,92 32,59 5,39 39,38" fill="#f5b82e"/><circle cx="50" cy="52" r="10" fill="#d7263d"/></svg>';
 
-$("raised").textContent=usd(CONFIG.raised);
-$("goalTxt").textContent="of "+usd(CONFIG.goal)+" goal";
-$("updated").textContent="Updated "+CONFIG.updated;
-requestAnimationFrame(()=>{$("barFill").style.width=Math.min(100,CONFIG.raised/CONFIG.goal*100)+"%"});
 
 $("ways").innerHTML=CONFIG.ways.map((w,i)=>`<div class="way"><div class="h">${esc(w.name)}</div><div class="v">${esc(w.detail)}</div>${w.qr?`<img class="qr" src="${esc(w.qr)}" alt="${esc(w.name)} QR code" width="160" height="160">`:""}<div class="row">${w.url?`<a class="btn" href="${esc(w.url)}" target="_blank" rel="noopener">Give</a>`:""}${w.copy?`<button class="btn alt" data-copy="${i}">Copy</button>`:""}</div></div>`).join("");
-$("tiers").innerHTML=CONFIG.tiers.map(t=>`<div class="tier"><b>${esc(t.amt)}</b>${esc(t.what)}</div>`).join("");
-$("tierNote").textContent="Gift amounts are examples; set them to match your partners' real costs.";
 $("contact").innerHTML=`${esc(CONFIG.contactName)} · <a href="mailto:${esc(CONFIG.contactEmail)}">${esc(CONFIG.contactEmail)}</a>`;
 
 let tt;
